@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFC107;
+  --color-charcoal: #000000;
+  --color-surface: #121212;
+  --color-surface-light: #1E1E1E;
+  --color-danger: #FF3B30;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-charcoal);
+    color: #ffffff;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.icon-glow {
+  filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.5));
+}
+.text-glow {
+  text-shadow: 0 0 10px rgba(255, 193, 7, 0.3);
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.glass-panel {
+  background: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@keyframes subtle-zoom {
+  0% { transform: scale(1.0); }
+  100% { transform: scale(1.1); }
+}
+.animate-bg-zoom {
+  animation: subtle-zoom 20s ease-in-out infinite alternate;
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.05); opacity: 0.4; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+.animate-pulse-slow {
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+.story-ring {
+  padding: 2px;
+  background: linear-gradient(45deg, #FFC107, #FF8F00, #FFC107);
+  border-radius: 50%;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 16px;
+  background: #FFC107;
+  opacity: 0.7;
+}
+.confetti-piece:nth-child(odd) {
+  background: #FFE082;
+}
+.confetti-piece:nth-child(even) {
+  background: #FFCA28;
+  width: 6px;
+  height: 12px;
+  border-radius: 4px;
+}
+.glow-ring {
+  box-shadow: 0 0 40px rgba(255, 193, 7, 0.4), inset 0 0 20px rgba(255, 193, 7, 0.4);
+}
+.check-glow {
+  filter: drop-shadow(0 0 15px rgba(255, 193, 7, 0.8));
+}
+.glass-button {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
